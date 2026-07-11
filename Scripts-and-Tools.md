@@ -157,7 +157,6 @@ python3 scripts/create_channel.py --number "99" --name "Test Channel" --disabled
 - Channels are created directly in the database (no API server required)
 - The database will be initialized automatically if it doesn't exist
 
-
 ## Available Scripts
 
 ### Shell Scripts

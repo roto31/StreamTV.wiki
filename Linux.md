@@ -6,7 +6,6 @@ Complete documentation for StreamTV on Linux.
 
 ### Overview
 
-
 StreamTV is an efficient online media streaming platform that emulates HDHomeRun tuners for integration with Plex, Emby, and Jellyfin.
 
 ## What's Included
@@ -42,10 +41,10 @@ StreamTV is an efficient online media streaming platform that emulates HDHomeRun
    # Ubuntu/Debian
    sudo apt update
    sudo apt install python3 python3-pip python3-venv ffmpeg git
-   
+
    # Fedora/RHEL/CentOS
    sudo dnf install python3 python3-pip ffmpeg git
-   
+
    # Arch Linux
    sudo pacman -S python python-pip ffmpeg git
    ```
@@ -55,7 +54,6 @@ StreamTV is an efficient online media streaming platform that emulates HDHomeRun
    python3 -m venv venv
    source venv/bin/activate
    ```
-
 
 ---
 
@@ -423,7 +421,6 @@ Welcome to the complete StreamTV documentation. This documentation is organized 
 └── YAML_VALIDATION.md
 ```
 
-
 ---
 
 #### INDEX
@@ -633,7 +630,6 @@ curl -X POST http://localhost:8410/api/media \
   }'
 ```
 
-
 ---
 
 #### INSTALLATION
@@ -659,7 +655,6 @@ cd streamtv
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
 ### 3. Install Dependencies
@@ -715,37 +710,6 @@ uvicorn streamtv.main:app --host 0.0.0.0 --port 8410
 - API Documentation: http://localhost:8410/docs
 - IPTV Playlist: http://localhost:8410/iptv/channels.m3u
 - EPG: http://localhost:8410/iptv/xmltv.xml
-
-## Docker Installation (Optional)
-
-Create a `Dockerfile`:
-
-```dockerfile
-FROM python:3.11-slim
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-CMD ["python", "-m", "streamtv.main"]
-```
-
-Build and run:
-```bash
-docker build -t streamtv .
-docker run -p 8410:8410 -v $(pwd)/config.yaml:/app/config.yaml streamtv
-```
-
----
-
-#### API
-
-# StreamTV API Documentation
-
-This document describes the RESTful API for StreamTV, modeled after ErsatzTV's API structure.
 
 ## Base URL
 
@@ -850,8 +814,6 @@ GET /api/media/{media_id}
 
 # StreamTV Troubleshooting Guide
 
-Complete troubleshooting guide for StreamTV on macOS, Windows, and Linux.
-
 ## Quick Diagnostics
 
 Run these diagnostic scripts directly from this page to check your installation:
@@ -913,17 +875,12 @@ Install Ollama for AI-powered troubleshooting:
 
 **Solutions**:
 
-1. **macOS**: 
+1. **macOS**:
    - Download from [python.org](https://www.python.org/downloads/)
    - Or use Homebrew: `brew install python3`
    - Run diagnostic: [Run Script: check_python](script:check_python)
 
-2. **Windows**: 
-   - Download from [python.org](https://www.python.org/downloads/)
-   - Check "Add Python to PATH" during installation
-   - Restart terminal/PowerShell after installation
-
-3. **Linux**: 
+3. **Linux**:
    - Ubuntu/Debian: `sudo apt-get install python3 python3-pip`
    - Fedora: `sudo dnf install python3 python3-pip`
    - Arch: `sudo pacman -S python python-pip`
@@ -934,17 +891,12 @@ Install Ollama for AI-powered troubleshooting:
 
 **Solutions**:
 
-1. **macOS**: 
+1. **macOS**:
    - Apple Silicon: Download from [evermeet.cx](https://evermeet.cx/ffmpeg/)
    - Or use Homebrew: `brew install ffmpeg`
    - Run diagnostic: [Run Script: check_ffmpeg](script:check_ffmpeg)
 
-2. **Windows**: 
-   - Download from [ffmpeg.org](https://ffmpeg.org/download.html)
-   - Extract and add to PATH
-   - Or use Chocolatey: `choco install ffmpeg`
-
-3. **Linux**: 
+3. **Linux**:
    - Ubuntu/Debian: `sudo apt-get install ffmpeg`
    - Fedora: `sudo dnf install ffmpeg`
    - Arch: `sudo pacman -S ffmpeg`
@@ -1205,7 +1157,6 @@ python3 -c "from streamtv.database.session import init_db; init_db()"
 
 ### 7. Create Your First Channel
 
-
 ---
 
 #### QUICK START SWIFTUI
@@ -1280,7 +1231,6 @@ Right-click → Open (to bypass Gatekeeper)
 - **Modern UI**: Follows macOS Human Interface Guidelines
 - **Better Integration**: Works seamlessly with macOS
 
-
 ---
 
 #### QUICK START
@@ -1334,7 +1284,7 @@ The installer automatically:
 
 ## 🎯 After Installation
 
-1. **Start StreamTV**: 
+1. **Start StreamTV**:
    ```bash
    ./start_server.sh
    ```
@@ -1420,7 +1370,6 @@ Guides for installing and setting up StreamTV on macOS and other platforms.
 
 **Start Installing**: [QUICK_START.md](QUICK_START.md)
 
-
 ---
 
 #### SWIFTUI INSTALLER README
@@ -1504,7 +1453,6 @@ swift build -c release
 6. Click **"Fix Issues"** if any problems are detected (optional)
 
 ### Direct App Launch
-
 
 ---
 
@@ -1663,7 +1611,7 @@ Common database-related issues and their solutions.
    ```bash
    # Restore from backup
    cp streamtv.db.backup streamtv.db
-   
+
    # OR recreate database
    rm streamtv.db
    python3 -c "from streamtv.database.session import init_db; init_db()"
@@ -1795,12 +1743,6 @@ Common issues encountered during StreamTV installation and their solutions.
 
 3. Run diagnostic: Use the web interface to run `check_python` script
 
-**Windows:**
-1. Download from [python.org](https://www.python.org/downloads/)
-2. **Important**: Check "Add Python to PATH" during installation
-3. Restart terminal/PowerShell after installation
-4. Verify: `python --version`
-
 **Linux:**
 - Ubuntu/Debian: `sudo apt-get install python3 python3-pip`
 - Fedora: `sudo dnf install python3 python3-pip`
@@ -1844,18 +1786,6 @@ Common issues encountered during StreamTV installation and their solutions.
 
 3. Run diagnostic: Use web interface to run `check_ffmpeg` script
 
-**Windows:**
-1. Download from [ffmpeg.org](https://ffmpeg.org/download.html)
-2. Extract to a folder (e.g., `C:\ffmpeg`)
-
----
-
-#### NETWORK ISSUES
-
-# Network & Connectivity Troubleshooting Guide
-
-Common network and connectivity issues in StreamTV.
-
 ## DNS Resolution Errors
 
 ### Symptoms
@@ -1871,21 +1801,20 @@ Common network and connectivity issues in StreamTV.
    - Provides auto-fix options
 
 2. **Flush DNS cache:**
-   
+
    **macOS:**
    ```bash
    sudo dscacheutil -flushcache
    sudo killall -HUP mDNSResponder
    ```
-   
+
    **Linux:**
    ```bash
    sudo systemd-resolve --flush-caches  # systemd
    # OR
    sudo service network-manager restart  # NetworkManager
    ```
-   
-   **Windows:**
+
    ```powershell
    ipconfig /flushdns
    ```
@@ -2101,7 +2030,6 @@ Common issues with video streaming and playback in StreamTV.
      buffer_size: 16384  # Increase buffer
      chunk_size: 2048    # Increase chunk size
    ```
-
 
 ---
 
@@ -2319,7 +2247,6 @@ curl -X POST http://localhost:8410/api/media \
 - Ensure Archive.org account is active and not locked
 - Check network connectivity to Archive.org
 
-
 ---
 
 #### PASSKEY AUTHENTICATION
@@ -2374,16 +2301,12 @@ Passkeys are stored securely in iCloud Keychain and sync across your Apple devic
 
 2. **Compatible Browser:**
    - Safari 16+ (macOS/iOS) - Full Passkey support
-   - Chrome 108+ (macOS/Windows) - WebAuthn support
-   - Edge 108+ (macOS/Windows) - WebAuthn support
 
 3. **Device Requirements:**
    - macOS: Touch ID or device passcode
    - iOS/iPadOS: Face ID, Touch ID, or device passcode
-   - Windows: Windows Hello (optional)
 
 ### Configuration
-
 
 ---
 
@@ -2397,12 +2320,12 @@ StreamTV includes an intelligent auto-healing system that automatically monitors
 
 ## Features
 
-🤖 **AI-Powered Analysis**: Uses Ollama AI to analyze errors and suggest fixes  
-📊 **Pattern Detection**: Identifies recurring error patterns automatically  
-🔧 **Automatic Fixes**: Applies known fixes for common issues  
-📈 **Trend Analysis**: Tracks error trends over time  
-💾 **Safe Backups**: Creates backups before applying any fixes  
-🔄 **Continuous Monitoring**: Can run continuously to keep your system healthy  
+🤖 **AI-Powered Analysis**: Uses Ollama AI to analyze errors and suggest fixes
+📊 **Pattern Detection**: Identifies recurring error patterns automatically
+🔧 **Automatic Fixes**: Applies known fixes for common issues
+📈 **Trend Analysis**: Tracks error trends over time
+💾 **Safe Backups**: Creates backups before applying any fixes
+🔄 **Continuous Monitoring**: Can run continuously to keep your system healthy
 
 ## Requirements
 
@@ -2414,7 +2337,7 @@ The auto-healer uses [Ollama](https://ollama.ai/) for AI-powered log analysis.
    ```bash
    # macOS
    brew install ollama
-   
+
    # Linux
    curl -fsSL https://ollama.ai/install.sh | sh
    ```
@@ -2843,7 +2766,6 @@ Restart the server for changes to take effect.
 
 StreamTV generates standard XMLTV format that is compatible with Plex, but without Plex-specific enhancements.
 
-
 ---
 
 #### PLEX INTEGRATION COMPLETE
@@ -2907,7 +2829,6 @@ Even if the Plex API connection needs the full token, **all EPG enhancements are
 - Valid XML structure
 
 ### 📝 Update Token (If Needed)
-
 
 ---
 
@@ -2984,9 +2905,9 @@ The EPG generation now:
 
 Your Plex API integration has been configured with:
 
-✅ **Enabled**: `true`  
-✅ **Base URL**: `http://localhost:32400` (detected automatically)  
-✅ **EPG Enhancement**: `true`  
+✅ **Enabled**: `true`
+✅ **Base URL**: `http://localhost:32400` (detected automatically)
+✅ **EPG Enhancement**: `true`
 ⏳ **Token**: Needs to be configured (see below)
 
 ## Next Step: Get Your Plex Token
@@ -3013,7 +2934,6 @@ This will:
 
 2. **Open Browser Developer Tools**:
    - macOS: `Cmd + Option + I`
-   - Windows/Linux: `F12`
 
 3. **Go to Network Tab**
 
@@ -3040,7 +2960,6 @@ plex:
   enabled: true
 
 ---
-
 
 ## Additional Resources
 
